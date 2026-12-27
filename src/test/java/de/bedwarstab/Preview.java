@@ -109,7 +109,7 @@ public class Preview {
                 if (n == 5) player.online = false;
                 if (n == 7) player.ping = 700;
                 Stats stats = withStats ? new Stats(levels[k], ratios[k]) : null;
-                rows.add(new TabView.Row(player, stats, n == size * 1, withStats && team != own && ratios[k] >= 1.2));
+                rows.add(new TabView.Row(player, stats, player.online && !player.finalKilled ? new int[] {20, 13, 6, 24, 0}[n % 5] : null, n == size * 1, withStats && team != own && ratios[k] >= 1.2));
             }
             panels.add(new TabView.Panel(team, state, rows));
         }

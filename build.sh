@@ -15,5 +15,5 @@ cp -r src/main/resources/. build/classes/
 "$JDK/java" -cp "$API;build/classes;build/test" de.bedwarstab.HitMapTest
 "$JDK/java" -cp "$API;build/classes;build/test" de.bedwarstab.SecretFieldTest
 "$JDK/java" -Djava.awt.headless=true -cp "$GSON;build/classes;build/test" de.bedwarstab.Preview "$(cygpath -m "$APPDATA/LabyMod/versions/1_8_9.jar")" build
-"$JDK/jar" cf build/BedwarsTab-1.1.1.jar -C build/classes .
-echo "Fertig: build/BedwarsTab-1.1.1.jar"
+"$JDK/jar" cf build/BedwarsTab-1.1.3.jar -C build/classes .
+echo "Fertig: build/BedwarsTab-1.1.3.jar"

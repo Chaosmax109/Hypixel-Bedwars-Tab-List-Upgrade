@@ -12,6 +12,7 @@ A LabyMod 4 addon that replaces the tab list during Hypixel Bed Wars matches wit
 
 - One panel per team; the layout adapts to the number of teams and players
 - Bed status, remaining players and final-killed players at a glance
+- Health of every player, as Hypixel shows it in the tab list or below names
 - Countdown to the next match phase plus the phases after it, also available as a movable HUD widget
 - Optional, with your own API key: Bed Wars level and FKDR, with a highlight for enemies above a configurable FKDR
 - Works with LabyMod's tab list interaction (hover, search, player menu)
@@ -54,4 +55,4 @@ The addon is written to `build/`. Copy the jar into the `addons` folder of your 
 
 ## Diagnostics
 
-`/bwtab` writes the raw scoreboard and tab list to `debug.txt` in the addon's config folder. The file contains player names.
+`/bwtab` writes the raw scoreboard and tab list to `debug.txt` in the addon's config folder. The addon also writes it on its own if no health values arrive during a match. The file stays on your computer and contains player names.

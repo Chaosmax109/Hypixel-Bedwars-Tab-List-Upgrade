@@ -38,6 +38,7 @@ public class TabListener {
             return;
         } else if (addon.active()) {
             addon.game().update();
+            if (addon.game().healthMissing()) addon.writeDebug();
         }
         addon.updateList();
     }

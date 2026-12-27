@@ -96,8 +96,10 @@ public class BedwarsTabAddon extends LabyAddon<BedwarsTabConfig> {
         lines.add("Runde erkannt: " + game.running() + ", " + game.sidebar());
         lines.add("--- Sidebar");
         lines.addAll(game.sidebarLines());
+        lines.add("--- HP");
+        lines.addAll(game.healthLines());
         lines.add("--- Tabliste");
-        for (Roster.Entry entry : game.entries()) lines.add(entry.formatted() + " | " + entry.name() + " | " + entry.ping());
+        for (Roster.Entry entry : game.entries()) lines.add(entry.formatted() + " | " + entry.name() + " | " + entry.ping() + " | HP " + game.health(entry.name()));
         Path file = directory.resolve("debug.txt");
         try {
             Files.createDirectories(directory);

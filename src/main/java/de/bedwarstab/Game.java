@@ -18,10 +18,13 @@ import net.labymod.api.util.I18n;
 /** Liest die laufende Runde aus Sidebar und Tabliste. */
 public class Game {
     private static final int FOLLOWING = 4;
+    private static final DisplaySlot[] HEALTH_SLOTS = {DisplaySlot.PLAYER_LIST, DisplaySlot.BELOW_NAME};
     private final BedwarsTabAddon addon;
     private final Minecraft minecraft;
     private final Roster roster = new Roster();
     private Sidebar sidebar = Sidebar.NONE;
+    private boolean healthSeen;
+    private int updates;
 
     Game(BedwarsTabAddon addon) {
         this.addon = addon;
@@ -33,6 +36,8 @@ public class Game {
     void onChat(String line) { roster.onChat(line); }
 
     void reset() {
+        healthSeen = false;
+        updates = 0;
         sidebar = Sidebar.NONE;
         roster.clear();
     }
@@ -79,6 +84,38 @@ public class Game {
         return entries;
     }
 
+    /** HP, wie Hypixel sie in der Tabliste oder unter den Namen ueber den Koepfen zeigt. null, wenn es keine gibt. */
+    Integer health(String name) {
+        Scoreboard board = minecraft.getScoreboard();
+        if (board == null) return null;
+        for (DisplaySlot slot : HEALTH_SLOTS) {
+            ScoreboardObjective objective = board.getObjective(slot);
+            ScoreboardScore score = objective == null ? null : objective.getScore(name);
+            if (score != null) return score.getValue();
+        }
+        return null;
+    }
+
+    /** true zu festen Zeitpunkten einer Runde, in der bisher niemand HP hat. */
+    boolean healthMissing() {
+        if (!running()) return false;
+        healthSeen = healthSeen || roster.all().stream().anyMatch(player -> health(player.name) != null);
+        updates++;
+        return !healthSeen && (updates == 60 || updates == 480); // nach etwa 15 Sekunden und 2 Minuten
+    }
+
+    List<String> healthLines() {
+        List<String> lines = new ArrayList<>();
+        Scoreboard board = minecraft.getScoreboard();
+        for (DisplaySlot slot : HEALTH_SLOTS) {
+            ScoreboardObjective objective = board == null ? null : board.getObjective(slot);
+            lines.add(slot + ": " + (objective == null ? "leer" : objective.getName() + " | " + legacy(objective.getTitle()) + " | " + objective.getRenderType()));
+            if (objective == null) continue;
+            for (ScoreboardScore score : board.getScores(objective)) lines.add("  " + score.getName() + " = " + score.getValue());
+        }
+        return lines;
+    }
+
     List<Phase.Upcoming> phases(int count) {
         return sidebar.phase() == null ? List.of() : Phase.upcoming(sidebar.phase(), sidebar.seconds(), count);
     }
@@ -97,7 +134,7 @@ public class Game {
             for (Roster.Player player : roster.of(team)) {
                 Stats stats = config.showStats().get() ? addon.stats().get(player.id) : null;
                 boolean threat = config.warn().get() && team != own && stats != null && stats.fkdr() >= config.warnFkdr().get();
-                rows.add(new TabView.Row(player, stats, player.name.equals(self), threat));
+                rows.add(new TabView.Row(player, stats, player.online && !player.finalKilled ? health(player.name) : null, player.name.equals(self), threat));
             }
             panels.add(new TabView.Panel(team, state, rows));
         }

@@ -17,7 +17,7 @@ public final class TabRenderer {
     private final Selection selection;
     private final Map<UUID, float[]> positions = new HashMap<>();
     private final int rows;
-    private final float panelWidth, panelHeight;
+    private final float panelWidth, panelHeight, healthWidth;
     public final float width, height;
 
     TabRenderer(Painter painter, TabView view, Selection selection) {
@@ -26,6 +26,11 @@ public final class TabRenderer {
         this.view = view;
         int most = 1;
         float widest = PANEL_MIN;
+        float health = 0;
+        for (TabView.Panel panel : view.panels()) {
+            for (TabView.Row row : panel.rows()) if (row.health() != null) health = Math.max(health, p.width(health(row)) + 4);
+        }
+        healthWidth = health;
         for (TabView.Panel panel : view.panels()) {
             most = Math.max(most, panel.rows().size());
             for (TabView.Row row : panel.rows()) widest = Math.max(widest, rowWidth(panel.team(), row));
@@ -144,12 +149,14 @@ public final class TabRenderer {
     private static String name(TabView.Row row) { return row.player().name; }
 
     private float rowWidth(Team team, TabView.Row row) {
-        float sum = 4 + FACE + 3 + p.width("[" + team.letter + "] " + name(row)) + 12 + PING_WIDTH + 5;
+        float sum = 4 + FACE + 3 + p.width("[" + team.letter + "] " + name(row)) + 12 + healthWidth + PING_WIDTH + 5;
         if (row.threat()) sum += p.width("\u26a0 ");
         if (row.stats() != null) sum += p.width(level(row.stats()) + " ") + p.width("FKDR " + row.stats().fkdrText()) + 4;
         return sum;
     }
 
+    private static String health(TabView.Row row) { return row.health() + "\u2764"; }
+    static int healthColor(int health) { return health > 14 ? 0x55FF55 : health > 7 ? 0xFFFF55 : 0xFF5555; }
     private static String level(Stats stats) { return "[" + stats.level() + "\u272b]"; }
 
     private void row(Team team, TabView.Row row, float x, float y, boolean teamOut) {
@@ -175,6 +182,8 @@ public final class TabRenderer {
         if (out) p.rect(nameX - 1, textY + 3.5f, at - nameX + 1, 1, 0xC0FF5555);
         float right = x + panelWidth - 5 - PING_WIDTH;
         ping(row.player(), right, y + 1.5f, alpha);
+        if (row.health() != null) p.text(health(row), right - 4 - p.width(health(row)), textY, alpha | healthColor(row.health()));
+        right -= healthWidth;
         if (row.stats() == null) return;
         String fkdr = row.stats().fkdrText();
         right -= 4 + p.width(fkdr);
