@@ -21,7 +21,7 @@ A LabyMod 4 addon that replaces the tab list during Hypixel Bed Wars matches wit
 
 - LabyMod 4 with its tab list enabled. Developed on Minecraft 1.8.9; other versions are untested.
 
-## Hypixel API key
+## Hypixel API key (Optional)
 
 Level and FKDR come from the [Hypixel Public API](https://api.hypixel.net). **Every user needs their own API key**; none is included in the addon or this repository. Everything else works without a key.
 
