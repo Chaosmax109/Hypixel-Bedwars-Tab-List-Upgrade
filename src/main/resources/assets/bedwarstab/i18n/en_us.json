@@ -8,7 +8,7 @@
 "showTexts":{"name":"Show Hypixel texts","description":"The lines above and below the teams, such as your kills."},
 "scale":{"name":"Size","description":"In percent. Shrinks automatically if the list does not fit the screen."},
 "showStats":{"name":"Show stars and FKDR","description":"Needs your own Hypixel API key."},
-"apiKey":{"name":"Hypixel API key","description":"Get it at developer.hypixel.net. Never share it."},
+"apiKey":{"name":"Hypixel API key","description":"Your own key from developer.hypixel.net. It is never shown here and cannot be copied."},
 "warn":{"name":"Highlight strong enemies"},
 "warnFkdr":{"name":"Highlight from FKDR"}},
 "hudWidget":{"bedwarsphase":{"name":"Bed Wars: Next phase"}}}}

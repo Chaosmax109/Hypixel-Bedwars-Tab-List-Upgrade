@@ -13,6 +13,7 @@ cp -r src/main/resources/. build/classes/
 "$JDK/javac" -encoding UTF-8 -cp "$API;build/classes" -d build/test src/test/java/de/bedwarstab/*.java
 "$JDK/java" -cp "$GSON;build/classes;build/test" de.bedwarstab.CoreTest
 "$JDK/java" -cp "$API;build/classes;build/test" de.bedwarstab.HitMapTest
+"$JDK/java" -cp "$API;build/classes;build/test" de.bedwarstab.SecretFieldTest
 "$JDK/java" -Djava.awt.headless=true -cp "$GSON;build/classes;build/test" de.bedwarstab.Preview "$(cygpath -m "$APPDATA/LabyMod/versions/1_8_9.jar")" build
-"$JDK/jar" cf build/BedwarsTab-1.1.0.jar -C build/classes .
-echo "Fertig: build/BedwarsTab-1.1.0.jar"
+"$JDK/jar" cf build/BedwarsTab-1.1.1.jar -C build/classes .
+echo "Fertig: build/BedwarsTab-1.1.1.jar"

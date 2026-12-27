@@ -8,7 +8,7 @@
 "showTexts":{"name":"Hypixel-Texte anzeigen","description":"Die Zeilen über und unter den Teams, z. B. deine Kills."},
 "scale":{"name":"Größe","description":"In Prozent. Passt die Tabliste nicht auf den Bildschirm, wird sie automatisch kleiner."},
 "showStats":{"name":"Sterne und FKDR anzeigen","description":"Braucht einen eigenen Hypixel-API-Key."},
-"apiKey":{"name":"Hypixel-API-Key","description":"Bekommst du auf developer.hypixel.net. Gib ihn niemandem weiter."},
+"apiKey":{"name":"Hypixel-API-Key","description":"Dein eigener Key von developer.hypixel.net. Er wird hier nie angezeigt und lässt sich nicht kopieren."},
 "warn":{"name":"Starke Gegner markieren"},
 "warnFkdr":{"name":"Markieren ab FKDR"}},
 "hudWidget":{"bedwarsphase":{"name":"Bedwars: Nächste Phase"}}}}

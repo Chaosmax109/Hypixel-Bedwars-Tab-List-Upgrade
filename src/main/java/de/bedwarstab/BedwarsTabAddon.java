@@ -24,6 +24,7 @@ public class BedwarsTabAddon extends LabyAddon<BedwarsTabConfig> {
     private boolean failed, hinted;
 
     @Override protected void enable() {
+        labyAPI().widgetRegistry().register(SecretField.class); // muss vor den Einstellungen bekannt sein
         registerSettingCategory();
         directory = Constants.Files.CONFIGS.resolve("bedwarstab");
         game = new Game(this);
